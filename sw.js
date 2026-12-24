@@ -1,6 +1,6 @@
 /* Offline shell for the Pomodoro app. Solo use sends nothing; a study room is
    the only part that talks to the network, and it does that from rooms.js. */
-var CACHE = 'pomo-shell-v7';
+var CACHE = 'pomo-shell-v8';
 var SHELL = [
     './',
     './index.html',
