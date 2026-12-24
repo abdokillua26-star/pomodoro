@@ -1,5 +1,5 @@
 /* Offline shell for the Pomodoro app. Nothing is sent anywhere. */
-var CACHE = 'pomo-shell-v2';
+var CACHE = 'pomo-shell-v3';
 var SHELL = [
     './',
     './index.html',
@@ -22,7 +22,11 @@ var FONT_CSS = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wg
 
 function warmFonts(cache) {
     return fetch(FONT_CSS, { mode: 'cors' }).then(function (response) {
-        return response && response.ok ? response.text() : '';
+        if (!response || !response.ok) return '';
+        var copy = response.clone();
+        return response.text().then(function (css) {
+            return cache.put(new Request(FONT_CSS, { mode: 'cors' }), copy).catch(function () {}).then(function () { return css; });
+        });
     }).then(function (css) {
         if (!css) return;
         var pattern = /\/\*\s*(arabic|latin)\s*\*\/\s*@font-face\s*\{[^}]*?url\((https:\/\/fonts\.gstatic\.com[^)]+?)\)/g;
