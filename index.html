@@ -1,0 +1,1242 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080506">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="مؤقت بومودورو للدراسة: جلسات تركيز، راحات، وتسجيل للمواد. كل حاجة بتتحفظ على جهازك.">
+<title>بومودورو — ركّز وسجّل كل جلسة</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="بومودورو">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="167x167" href="icons/icon-167.png">
+<link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">
+<link rel="apple-touch-icon" sizes="120x120" href="icons/icon-120.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap">
+<style>
+html { background: #080506; }
+html, body { margin: 0; min-height: 100%; }
+body { background: #080506; }
+[hidden] { display: none !important; }
+
+.pomo-app {
+    --pomo-bg: #080506;
+    --pomo-panel: #120b0e;
+    --pomo-ink: #f7edee;
+    --pomo-dim: rgba(247, 237, 238, 0.64);
+    --pomo-faint: rgba(247, 237, 238, 0.44);
+    --pomo-line: rgba(247, 237, 238, 0.1);
+    --pomo-red: #ff2e4d;
+    --pomo-red-soft: #ff8595;
+    --pomo-ar: "IBM Plex Sans Arabic", "SF Arabic", "Geeza Pro", "Noto Sans Arabic", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --pomo-num: "Space Grotesk", ui-monospace, "SF Mono", Menlo, monospace;
+    position: relative;
+    min-height: 100%;
+    overflow-x: hidden;
+    background: var(--pomo-bg);
+    color: var(--pomo-ink);
+    font-family: var(--pomo-ar);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+.pomo-app button { font-family: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pomo-app button:disabled { opacity: 0.4; cursor: default; }
+.pomo-app :focus-visible { outline: 2px solid var(--pomo-red-soft); outline-offset: 2px; }
+
+.pomo-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(115% 62% at 50% -6%, rgba(255, 46, 77, 0.34), rgba(255, 46, 77, 0.06) 46%, transparent 74%),
+        radial-gradient(80% 40% at 50% 52%, rgba(255, 46, 77, 0.1), transparent 70%);
+}
+
+.pomo-wrap {
+    position: relative;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: calc(22px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(34px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));
+}
+
+.pomo-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pomo-brand { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; letter-spacing: 0; }
+.pomo-brand i {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--pomo-red);
+    box-shadow: 0 0 10px 2px rgba(255, 46, 77, 0.6);
+}
+.pomo-streak { font-size: 12px; color: var(--pomo-dim); }
+
+/* Flip clock */
+.pomo-timer {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin: 26px auto 4px;
+    width: 100%;
+}
+
+.pomo-phase { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--pomo-dim); }
+.pomo-phase i { width: 5px; height: 5px; border-radius: 50%; background: var(--pomo-red); box-shadow: 0 0 8px rgba(255, 46, 77, 0.8); }
+.pomo-phase i.is-break { background: var(--pomo-red-soft); box-shadow: 0 0 8px rgba(255, 133, 149, 0.6); }
+
+.pomo-flip {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(5px, 1.5vw, 9px);
+    --flip-w: clamp(48px, 17.2vw, 92px);
+    --flip-h: calc(var(--flip-w) * 1.34);
+    --flip-r: calc(var(--flip-w) * 0.15);
+}
+.pomo-flip::before {
+    content: "";
+    position: absolute;
+    inset: -26% -16%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(255, 46, 77, 0.28), rgba(255, 46, 77, 0.05) 62%, transparent 80%);
+    filter: blur(10px);
+    pointer-events: none;
+}
+
+.pomo-card {
+    position: relative;
+    flex: 0 0 auto;
+    width: var(--flip-w);
+    height: var(--flip-h);
+    border-radius: var(--flip-r);
+    background: #150a0e;
+    perspective: calc(var(--flip-h) * 4.2);
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 150, 165, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07),
+        0 10px 26px rgba(0, 0, 0, 0.6),
+        0 0 24px rgba(255, 46, 77, 0.18);
+}
+
+.pomo-face,
+.pomo-leaf {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 50%;
+    overflow: hidden;
+    backface-visibility: hidden;
+}
+.pomo-face--top,
+.pomo-leaf--top { top: 0; border-radius: var(--flip-r) var(--flip-r) 2px 2px; }
+.pomo-face--bottom,
+.pomo-leaf--bottom { bottom: 0; border-radius: 2px 2px var(--flip-r) var(--flip-r); }
+
+.pomo-face--top,
+.pomo-leaf--top { background: linear-gradient(180deg, #2e1720 0%, #1d0e14 96%); box-shadow: inset 0 -3px 7px rgba(0, 0, 0, 0.45); }
+.pomo-face--bottom,
+.pomo-leaf--bottom { background: linear-gradient(180deg, #170c11 0%, #0e0709 100%); box-shadow: inset 0 3px 7px rgba(0, 0, 0, 0.5); }
+
+.pomo-leaf--top {
+    z-index: 3;
+    transform-origin: 50% 100%;
+    animation: pomo-flip-top 200ms cubic-bezier(0.42, 0, 0.72, 0.42) forwards;
+}
+.pomo-leaf--bottom {
+    z-index: 2;
+    transform: rotateX(90deg);
+    transform-origin: 50% 0%;
+    animation: pomo-flip-bottom 220ms 200ms cubic-bezier(0.3, 0.62, 0.45, 1) forwards;
+}
+
+@keyframes pomo-flip-top {
+    from { transform: rotateX(0deg); filter: brightness(1); }
+    to { transform: rotateX(-90deg); filter: brightness(0.45); }
+}
+@keyframes pomo-flip-bottom {
+    from { transform: rotateX(90deg); filter: brightness(0.55); }
+    to { transform: rotateX(0deg); filter: brightness(1); }
+}
+
+.pomo-glyph {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: var(--flip-h);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--pomo-num);
+    font-weight: 600;
+    font-size: calc(var(--flip-h) * 0.66);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: #fdf1f3;
+    text-shadow: 0 0 24px rgba(255, 46, 77, 0.45);
+    font-variant-numeric: tabular-nums;
+}
+.pomo-face--top .pomo-glyph,
+.pomo-leaf--top .pomo-glyph { top: 0; }
+.pomo-face--bottom .pomo-glyph,
+.pomo-leaf--bottom .pomo-glyph { bottom: 0; }
+
+.pomo-seam {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    margin-top: -0.5px;
+    z-index: 5;
+    pointer-events: none;
+    background: rgba(0, 0, 0, 0.7);
+    box-shadow: 0 1px 0 rgba(255, 190, 200, 0.08);
+}
+
+.pomo-flip-colon {
+    width: clamp(10px, 3vw, 18px);
+    text-align: center;
+    font-family: var(--pomo-num);
+    font-weight: 500;
+    font-size: calc(var(--flip-h) * 0.4);
+    line-height: 1;
+    color: rgba(255, 46, 77, 0.92);
+    text-shadow: 0 0 16px rgba(255, 46, 77, 0.85);
+}
+
+.pomo-rail {
+    width: min(100%, 264px);
+    height: 2px;
+    border-radius: 999px;
+    background: rgba(247, 237, 238, 0.1);
+    overflow: hidden;
+}
+.pomo-rail i {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(255, 46, 77, 0.9), #ff9aa7);
+    box-shadow: 0 0 12px rgba(255, 46, 77, 0.85);
+    transition: width 900ms linear;
+}
+.pomo-rail i.is-break { background: linear-gradient(90deg, #ffd3d8, #ff8595); box-shadow: 0 0 12px rgba(255, 133, 149, 0.7); }
+
+.pomo-subject { font-size: 12px; color: var(--pomo-faint); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pomo-rounds { margin: 10px 0 0; text-align: center; font-size: 11px; color: var(--pomo-faint); }
+
+.pomo-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Controls */
+.pomo-actions { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+.pomo-primary {
+    width: 100%;
+    min-height: 54px;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #ff3d59, #dd1c3a);
+    color: #1b0308;
+    font-size: 16px;
+    font-weight: 700;
+    box-shadow: inset 0 0 0 1px rgba(255, 150, 165, 0.45), 0 14px 34px rgba(255, 46, 77, 0.26);
+    transition: transform 120ms ease, box-shadow 160ms ease;
+}
+.pomo-primary:active { transform: scale(0.99); }
+.pomo-actions-row { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 8px; }
+.pomo-ghost {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--pomo-line);
+    background: rgba(255, 255, 255, 0.03);
+    color: rgba(247, 237, 238, 0.86);
+    font-size: 13px;
+    font-weight: 500;
+}
+.pomo-ghost--accent { border-color: rgba(255, 46, 77, 0.42); color: var(--pomo-red-soft); }
+
+/* Stats */
+.pomo-stats {
+    margin-top: 26px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--pomo-line);
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012));
+    overflow: hidden;
+}
+.pomo-stat { padding: 14px 10px 12px; text-align: center; display: flex; flex-direction: column; gap: 2px; }
+.pomo-stat + .pomo-stat { border-inline-start: 1px solid var(--pomo-line); }
+.pomo-stat-value { font-family: var(--pomo-num); font-weight: 300; font-size: 26px; line-height: 1.1; }
+.pomo-stat-label { font-size: 11px; color: var(--pomo-dim); }
+
+/* Sections */
+.pomo-section { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--pomo-line); }
+.pomo-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.pomo-section-title { margin: 0; font-size: 14px; font-weight: 600; }
+.pomo-section-note { font-size: 11px; color: var(--pomo-faint); }
+
+.pomo-chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: none; }
+.pomo-chips::-webkit-scrollbar { display: none; }
+.pomo-chip {
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--pomo-line);
+    background: transparent;
+    color: var(--pomo-dim);
+    font-size: 13px;
+}
+.pomo-chip.is-active {
+    border-color: rgba(255, 46, 77, 0.6);
+    color: #ffd9de;
+    background: rgba(255, 46, 77, 0.12);
+    box-shadow: 0 0 16px rgba(255, 46, 77, 0.18) inset;
+}
+
+.pomo-add { display: flex; gap: 8px; margin-top: 6px; }
+.pomo-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1px solid var(--pomo-line);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--pomo-ink);
+    font-family: inherit;
+    font-size: 14px;
+}
+.pomo-input::placeholder { color: var(--pomo-faint); }
+.pomo-add-btn { flex: 0 0 auto; }
+.pomo-log { width: 100%; margin-top: 10px; }
+
+.pomo-empty { margin: 0; font-size: 13px; color: var(--pomo-faint); }
+
+.pomo-list { list-style: none; margin: 0; padding: 0; }
+.pomo-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid rgba(247, 237, 238, 0.06); }
+.pomo-item:last-child { border-bottom: 0; }
+.pomo-item-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.pomo-item-subject { font-size: 14px; font-weight: 600; }
+.pomo-item-meta { font-size: 11px; color: var(--pomo-faint); }
+.pomo-item-minutes { font-family: var(--pomo-num); font-size: 17px; color: var(--pomo-red-soft); }
+.pomo-item-minutes em { font-style: normal; font-family: var(--pomo-ar); font-size: 11px; color: var(--pomo-faint); margin-inline-start: 2px; }
+.pomo-item-del {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--pomo-faint);
+    font-size: 16px;
+    line-height: 1;
+}
+.pomo-item-del:hover { border-color: var(--pomo-line); color: var(--pomo-ink); }
+
+/* Settings */
+.pomo-step { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; }
+.pomo-step-label { font-size: 14px; }
+.pomo-step-controls { display: flex; align-items: center; gap: 10px; }
+.pomo-step-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--pomo-line);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--pomo-ink);
+    font-size: 18px;
+    line-height: 1;
+}
+.pomo-step-value { min-width: 64px; text-align: center; font-family: var(--pomo-num); font-size: 20px; }
+.pomo-step-value em { font-style: normal; font-family: var(--pomo-ar); font-size: 11px; color: var(--pomo-dim); margin-inline-start: 3px; }
+
+.pomo-toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 0; }
+.pomo-toggle-text { display: flex; flex-direction: column; gap: 1px; }
+.pomo-toggle-label { font-size: 14px; }
+.pomo-toggle-hint { font-size: 11px; color: var(--pomo-faint); }
+.pomo-switch {
+    flex: 0 0 auto;
+    width: 48px; height: 28px;
+    border-radius: 999px;
+    border: 1px solid var(--pomo-line);
+    background: rgba(255, 255, 255, 0.06);
+    padding: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    transition: background 160ms ease, border-color 160ms ease;
+}
+.pomo-switch.is-on { background: rgba(255, 46, 77, 0.75); border-color: rgba(255, 150, 165, 0.6); box-shadow: 0 0 18px rgba(255, 46, 77, 0.35); }
+.pomo-switch-knob { width: 22px; height: 22px; border-radius: 50%; background: #fff2f3; transition: transform 160ms ease; }
+.pomo-switch.is-on .pomo-switch-knob { transform: translateX(-20px); }
+
+.pomo-foot { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--pomo-line); }
+.pomo-foot p { margin: 0; font-size: 11px; color: var(--pomo-faint); line-height: 1.7; }
+.pomo-save { color: var(--pomo-red-soft); }
+
+/* Focus mode */
+.pomo-app--focus {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: calc(40px + env(safe-area-inset-top)) 20px calc(36px + env(safe-area-inset-bottom));
+    min-height: 100vh;
+    min-height: 100dvh;
+    box-sizing: border-box;
+}
+.pomo-app--focus .pomo-timer { margin: 0 auto; }
+.pomo-app--focus .pomo-flip { --flip-w: clamp(52px, 17.4vw, 104px); }
+.pomo-focus-controls { display: flex; flex-direction: column; align-items: center; gap: 14px; width: min(100%, 340px); margin-top: 30px; }
+.pomo-focus-btn { width: 100%; }
+.pomo-exit {
+    border: 0;
+    background: transparent;
+    color: var(--pomo-faint);
+    font-size: 12px;
+    min-height: 44px;
+    padding: 0 12px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+    .pomo-wrap { padding: 34px 32px 44px; max-width: 620px; }
+    .pomo-flip { --flip-w: 88px; }
+    .pomo-stat-value { font-size: 30px; }
+    .pomo-section { margin-top: 30px; }
+}
+
+@media (min-width: 940px) {
+    .pomo-wrap {
+        max-width: 880px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 40px;
+        align-items: start;
+    }
+    .pomo-head { grid-column: 1 / -1; }
+    .pomo-timer { grid-column: 1; grid-row: 2 / span 2; margin: 18px auto 0; }
+    .pomo-flip { --flip-w: 82px; }
+    .pomo-rounds { grid-column: 1; grid-row: 4; margin-top: 4px; }
+    .pomo-actions { grid-column: 2; grid-row: 2; margin-top: 34px; }
+    .pomo-stats { grid-column: 2; grid-row: 3; margin-top: 22px; }
+    .pomo-section, .pomo-foot { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pomo-primary, .pomo-switch, .pomo-switch-knob, .pomo-rail i { transition: none; }
+    .pomo-leaf--top, .pomo-leaf--bottom { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="pomo-app" id="app" dir="rtl" lang="ar">
+  <div class="pomo-glow" aria-hidden="true"></div>
+  <div class="pomo-wrap">
+    <header class="pomo-head">
+      <span class="pomo-brand"><i aria-hidden="true"></i>بومودورو</span>
+      <span class="pomo-streak" id="streakHead">ابدأ سلسلتك النهاردة</span>
+    </header>
+
+    <div class="pomo-timer" id="timerMain"></div>
+    <p class="pomo-rounds" id="roundsLine" hidden></p>
+
+    <div class="pomo-actions">
+      <button type="button" class="pomo-primary" id="mainBtn">ابدأ</button>
+      <div class="pomo-actions-row">
+        <button type="button" class="pomo-ghost" id="resetBtn">إعادة</button>
+        <button type="button" class="pomo-ghost" id="skipBtn">تخطي</button>
+        <button type="button" class="pomo-ghost pomo-ghost--accent" id="focusBtn">وضع التركيز</button>
+      </div>
+    </div>
+
+    <section class="pomo-stats" aria-label="حصيلة الدراسة">
+      <div class="pomo-stat"><span class="pomo-stat-value" id="statToday">0</span><span class="pomo-stat-label">دقيقة النهاردة</span></div>
+      <div class="pomo-stat"><span class="pomo-stat-value" id="statWeek">0</span><span class="pomo-stat-label">دقيقة الأسبوع</span></div>
+      <div class="pomo-stat"><span class="pomo-stat-value" id="statStreak">0</span><span class="pomo-stat-label">أيام ورا بعض</span></div>
+    </section>
+
+    <section class="pomo-section" aria-label="تسجيل الجلسات">
+      <div class="pomo-section-head">
+        <h2 class="pomo-section-title">سجّل جلسة</h2>
+        <span class="pomo-section-note">بتتسجل لوحدها لما الجلسة تخلص</span>
+      </div>
+      <div class="pomo-chips" id="chips" role="group" aria-label="المادة"></div>
+      <div class="pomo-add">
+        <input class="pomo-input" id="newSubject" placeholder="مادة جديدة" aria-label="اسم مادة جديدة" maxlength="18">
+        <button type="button" class="pomo-ghost pomo-add-btn" id="addSubjectBtn" disabled>أضف</button>
+      </div>
+      <button type="button" class="pomo-ghost pomo-log" id="logBtn">سجّل ٢٥ دقيقة على عام</button>
+    </section>
+
+    <section class="pomo-section" aria-label="آخر الجلسات">
+      <div class="pomo-section-head"><h2 class="pomo-section-title">آخر الجلسات</h2></div>
+      <p class="pomo-empty" id="emptyLog">لسه مفيش جلسات. ابدأ أول واحدة.</p>
+      <ul class="pomo-list" id="logList" hidden></ul>
+    </section>
+
+    <section class="pomo-section" aria-label="الإعدادات">
+      <div class="pomo-section-head"><h2 class="pomo-section-title">الإعدادات</h2></div>
+      <div class="pomo-step">
+        <span class="pomo-step-label">مدة التركيز</span>
+        <div class="pomo-step-controls">
+          <button type="button" class="pomo-step-btn" id="focusMinus" aria-label="قلل مدة التركيز">−</button>
+          <span class="pomo-step-value" id="focusValue">25<em>د</em></span>
+          <button type="button" class="pomo-step-btn" id="focusPlus" aria-label="زود مدة التركيز">+</button>
+        </div>
+      </div>
+      <div class="pomo-step">
+        <span class="pomo-step-label">مدة الراحة</span>
+        <div class="pomo-step-controls">
+          <button type="button" class="pomo-step-btn" id="breakMinus" aria-label="قلل مدة الراحة">−</button>
+          <span class="pomo-step-value" id="breakValue">5<em>د</em></span>
+          <button type="button" class="pomo-step-btn" id="breakPlus" aria-label="زود مدة الراحة">+</button>
+        </div>
+      </div>
+      <div class="pomo-toggle-row">
+        <span class="pomo-toggle-text"><span class="pomo-toggle-label">الصوت</span><span class="pomo-toggle-hint">نغمة هادية آخر الجلسة</span></span>
+        <button type="button" role="switch" aria-checked="true" aria-label="الصوت" class="pomo-switch is-on" id="soundToggle"><span class="pomo-switch-knob"></span></button>
+      </div>
+      <div class="pomo-toggle-row">
+        <span class="pomo-toggle-text"><span class="pomo-toggle-label">الإشعارات</span><span class="pomo-toggle-hint" id="notifyHint">لسه محتاج إذن من المتصفح.</span></span>
+        <button type="button" role="switch" aria-checked="false" aria-label="الإشعارات" class="pomo-switch" id="notifyToggle"><span class="pomo-switch-knob"></span></button>
+      </div>
+    </section>
+
+    <footer class="pomo-foot">
+      <p>مفيش حساب، ومفيش داتا بتتبعت.</p>
+      <p id="saveLine" hidden></p>
+    </footer>
+  </div>
+</div>
+
+<div class="pomo-app pomo-app--focus" id="focusView" dir="rtl" lang="ar" hidden>
+  <div class="pomo-glow" aria-hidden="true"></div>
+  <div class="pomo-timer" id="timerFocus"></div>
+  <div class="pomo-focus-controls">
+    <button type="button" class="pomo-primary pomo-focus-btn" id="focusMainBtn">ابدأ</button>
+    <button type="button" class="pomo-exit" id="focusExit">خروج من وضع التركيز</button>
+  </div>
+</div>
+<script>
+(function () {
+    'use strict';
+
+    var MAX_SESSIONS = 200;
+    var K = { settings: 'pomo.settings.v2', sessions: 'pomo.sessions.v2', run: 'pomo.run.v2' };
+    var DEFAULT_SETTINGS = { focus: 25, break: 5, sound: true, notify: true, subject: 'عام', subjects: ['عام'] };
+    var DEFAULT_RUN = { mode: 'focus', running: false, endAt: null, remaining: 25 * 60000, rounds: 0 };
+
+    function pad(n) { return n < 10 ? '0' + n : String(n); }
+    function clockParts(ms) {
+        var total = Math.max(0, Math.ceil(ms / 1000));
+        return [pad(Math.floor(total / 60)), pad(total % 60)];
+    }
+    function dayKey(ts) {
+        var d = new Date(ts);
+        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    }
+    function startOfWeek(ts) {
+        var d = new Date(ts);
+        d.setHours(0, 0, 0, 0);
+        var back = (d.getDay() + 1) % 7;
+        return d.getTime() - back * 86400000;
+    }
+    function sumMinutes(list) {
+        var total = 0;
+        for (var i = 0; i < list.length; i++) total += Number(list[i].m) || 0;
+        return total;
+    }
+    function streakDays(list) {
+        var days = {};
+        for (var i = 0; i < list.length; i++) days[dayKey(list[i].t)] = true;
+        var cursor = new Date();
+        cursor.setHours(0, 0, 0, 0);
+        if (!days[dayKey(cursor.getTime())]) cursor.setTime(cursor.getTime() - 86400000);
+        var count = 0;
+        while (days[dayKey(cursor.getTime())]) {
+            count += 1;
+            cursor.setTime(cursor.getTime() - 86400000);
+        }
+        return count;
+    }
+    function fmt(ts, opts) {
+        try {
+            return new Intl.DateTimeFormat('ar-EG-u-nu-latn', opts).format(new Date(ts));
+        } catch (e) {
+            return '';
+        }
+    }
+    function dateLabel(ts) {
+        var today = dayKey(Date.now());
+        var yesterday = dayKey(Date.now() - 86400000);
+        if (dayKey(ts) === today) return 'النهاردة';
+        if (dayKey(ts) === yesterday) return 'امبارح';
+        return fmt(ts, { day: 'numeric', month: 'short' }) || dayKey(ts);
+    }
+    function timeLabel(ts) {
+        return fmt(ts, { hour: 'numeric', minute: '2-digit' });
+    }
+
+    /* ---------- storage ---------- */
+    var canSave = (function () {
+        try {
+            var probe = 'pomo.probe.v1';
+            localStorage.setItem(probe, '1');
+            var ok = localStorage.getItem(probe) === '1';
+            localStorage.removeItem(probe);
+            return ok;
+        } catch (e) {
+            return false;
+        }
+    })();
+
+    function read(key, fallback) {
+        try {
+            var raw = localStorage.getItem(key);
+            if (raw == null) return fallback;
+            var value = JSON.parse(raw);
+            return value == null ? fallback : value;
+        } catch (e) {
+            return fallback;
+        }
+    }
+    function write(key, value) {
+        try {
+            localStorage.setItem(key, JSON.stringify(value));
+            return true;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function mergeSettings(raw) {
+        var out = { focus: 25, break: 5, sound: true, notify: true, subject: 'عام', subjects: ['عام'] };
+        if (raw && typeof raw === 'object') {
+            if (typeof raw.focus === 'number') out.focus = raw.focus;
+            if (typeof raw.break === 'number') out.break = raw.break;
+            if (typeof raw.sound === 'boolean') out.sound = raw.sound;
+            if (typeof raw.notify === 'boolean') out.notify = raw.notify;
+            if (typeof raw.subject === 'string' && raw.subject) out.subject = raw.subject;
+            if (Array.isArray(raw.subjects)) {
+                var clean = raw.subjects.filter(function (s) { return typeof s === 'string' && s.trim(); });
+                if (clean.length) out.subjects = clean;
+            }
+        }
+        if (out.subjects.indexOf(out.subject) < 0) out.subjects = out.subjects.concat([out.subject]);
+        return out;
+    }
+    function mergeRun(raw) {
+        var out = { mode: 'focus', running: false, endAt: null, remaining: 25 * 60000, rounds: 0 };
+        if (raw && typeof raw === 'object') {
+            if (raw.mode === 'break' || raw.mode === 'focus') out.mode = raw.mode;
+            out.running = raw.running === true;
+            out.endAt = typeof raw.endAt === 'number' ? raw.endAt : null;
+            out.remaining = typeof raw.remaining === 'number' ? raw.remaining : out.remaining;
+            out.rounds = typeof raw.rounds === 'number' ? raw.rounds : 0;
+        }
+        if (!out.running) out.endAt = null;
+        return out;
+    }
+
+    var settings = mergeSettings(read(K.settings, null));
+    var storedSessions = read(K.sessions, []);
+    var sessions = Array.isArray(storedSessions)
+        ? storedSessions.filter(function (s) {
+            return s && typeof s === 'object' && typeof s.s === 'string' && typeof s.m === 'number' && typeof s.t === 'number';
+        })
+        : [];
+    var run = mergeRun(read(K.run, null));
+    var left = 0;
+
+    function saveSettings() { write(K.settings, settings); }
+    function saveSessions() { write(K.sessions, sessions); }
+    function saveRun() { write(K.run, run); }
+
+    /* ---------- dom ---------- */
+    var $ = function (id) { return document.getElementById(id); };
+    var el = {
+        app: $('app'), focusView: $('focusView'),
+        timerMain: $('timerMain'), timerFocus: $('timerFocus'),
+        streakHead: $('streakHead'), roundsLine: $('roundsLine'),
+        mainBtn: $('mainBtn'), resetBtn: $('resetBtn'), skipBtn: $('skipBtn'), focusBtn: $('focusBtn'),
+        statToday: $('statToday'), statWeek: $('statWeek'), statStreak: $('statStreak'),
+        chips: $('chips'), newSubject: $('newSubject'), addSubjectBtn: $('addSubjectBtn'), logBtn: $('logBtn'),
+        emptyLog: $('emptyLog'), logList: $('logList'),
+        focusMinus: $('focusMinus'), focusPlus: $('focusPlus'), focusValue: $('focusValue'),
+        breakMinus: $('breakMinus'), breakPlus: $('breakPlus'), breakValue: $('breakValue'),
+        soundToggle: $('soundToggle'), notifyToggle: $('notifyToggle'), notifyHint: $('notifyHint'),
+        saveLine: $('saveLine'),
+        focusMainBtn: $('focusMainBtn'), focusExit: $('focusExit')
+    };
+
+    var reduceMotion = false;
+    try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { reduceMotion = false; }
+
+    function makeCard() {
+        var card = document.createElement('span');
+        card.className = 'pomo-card';
+        var top = document.createElement('span');
+        top.className = 'pomo-face pomo-face--top';
+        var topGlyph = document.createElement('span');
+        topGlyph.className = 'pomo-glyph';
+        topGlyph.textContent = '0';
+        top.appendChild(topGlyph);
+        var bottom = document.createElement('span');
+        bottom.className = 'pomo-face pomo-face--bottom';
+        var bottomGlyph = document.createElement('span');
+        bottomGlyph.className = 'pomo-glyph';
+        bottomGlyph.textContent = '0';
+        bottom.appendChild(bottomGlyph);
+        var seam = document.createElement('span');
+        seam.className = 'pomo-seam';
+        seam.setAttribute('aria-hidden', 'true');
+        card.appendChild(top);
+        card.appendChild(bottom);
+        card.appendChild(seam);
+        card._pomo = { cur: '0', top: topGlyph, bottom: bottomGlyph, timer: 0 };
+        return card;
+    }
+
+    function settleCard(card) {
+        var st = card._pomo;
+        if (!st) return;
+        st.top.textContent = st.cur;
+        st.bottom.textContent = st.cur;
+        var leaves = card.querySelectorAll('.pomo-leaf');
+        for (var i = 0; i < leaves.length; i++) leaves[i].parentNode.removeChild(leaves[i]);
+        card.classList.remove('is-flipping');
+    }
+
+    function setCard(card, ch) {
+        var st = card._pomo;
+        if (!st || st.cur === ch) return;
+        var prev = st.cur;
+        st.cur = ch;
+        st.top.textContent = ch;
+        st.bottom.textContent = reduceMotion ? ch : prev;
+        var old = card.querySelectorAll('.pomo-leaf');
+        for (var i = 0; i < old.length; i++) old[i].parentNode.removeChild(old[i]);
+        card.classList.remove('is-flipping');
+        if (reduceMotion) return;
+        void card.offsetWidth;
+        var leafTop = document.createElement('span');
+        leafTop.className = 'pomo-leaf pomo-leaf--top';
+        var leafTopGlyph = document.createElement('span');
+        leafTopGlyph.className = 'pomo-glyph';
+        leafTopGlyph.textContent = prev;
+        leafTop.appendChild(leafTopGlyph);
+        var leafBottom = document.createElement('span');
+        leafBottom.className = 'pomo-leaf pomo-leaf--bottom';
+        var leafBottomGlyph = document.createElement('span');
+        leafBottomGlyph.className = 'pomo-glyph';
+        leafBottomGlyph.textContent = ch;
+        leafBottom.appendChild(leafBottomGlyph);
+        card.appendChild(leafTop);
+        card.appendChild(leafBottom);
+        card.classList.add('is-flipping');
+        leafBottom.addEventListener('animationend', function () { settleCard(card); });
+        clearTimeout(st.timer);
+        st.timer = setTimeout(function () { settleCard(card); }, 640);
+    }
+
+    function buildTimer(container) {
+        container.innerHTML = '';
+        var phase = document.createElement('span');
+        phase.className = 'pomo-phase';
+        var dot = document.createElement('i');
+        dot.setAttribute('aria-hidden', 'true');
+        var phaseLabel = document.createElement('span');
+        phase.appendChild(dot);
+        phase.appendChild(phaseLabel);
+
+        var flip = document.createElement('div');
+        flip.className = 'pomo-flip';
+        flip.setAttribute('dir', 'ltr');
+        flip.setAttribute('aria-hidden', 'true');
+        var cards = [];
+        for (var i = 0; i < 4; i++) {
+            var card = makeCard();
+            cards.push(card);
+            flip.appendChild(card);
+            if (i === 1) {
+                var colon = document.createElement('span');
+                colon.className = 'pomo-flip-colon';
+                colon.textContent = ':';
+                flip.appendChild(colon);
+            }
+        }
+
+        var sr = document.createElement('span');
+        sr.className = 'pomo-sr';
+        var rail = document.createElement('div');
+        rail.className = 'pomo-rail';
+        rail.setAttribute('aria-hidden', 'true');
+        var bar = document.createElement('i');
+        rail.appendChild(bar);
+        var subject = document.createElement('span');
+        subject.className = 'pomo-subject';
+
+        container.appendChild(phase);
+        container.appendChild(flip);
+        container.appendChild(sr);
+        container.appendChild(rail);
+        container.appendChild(subject);
+        return { dot: dot, phaseLabel: phaseLabel, cards: cards, sr: sr, bar: bar, subject: subject };
+    }
+
+    var timerMain = buildTimer(el.timerMain);
+    var timerFocus = buildTimer(el.timerFocus);
+
+    function totalFor(mode) {
+        return (mode === 'break' ? settings.break : settings.focus) * 60000;
+    }
+
+    function paintTimer(view) {
+        var parts = clockParts(left);
+        var text = parts[0] + parts[1];
+        for (var i = 0; i < 4; i++) setCard(view.cards[i], text.charAt(i));
+        var label = run.mode === 'break' ? 'راحة' : 'تركيز';
+        view.phaseLabel.textContent = label;
+        view.dot.className = run.mode === 'break' ? 'is-break' : 'is-focus';
+        view.sr.textContent = label + '، باقي ' + Math.ceil(left / 60000) + ' دقيقة';
+        var total = totalFor(run.mode);
+        var fraction = total > 0 ? Math.min(1, Math.max(0, left / total)) : 0;
+        view.bar.className = run.mode === 'break' ? 'is-break' : 'is-focus';
+        view.bar.style.width = (fraction * 100) + '%';
+        view.subject.textContent = settings.subject;
+    }
+
+    function renderTimer() {
+        paintTimer(timerMain);
+        paintTimer(timerFocus);
+    }
+
+    function renderChrome() {
+        var todayKey = dayKey(Date.now());
+        var todayMinutes = sumMinutes(sessions.filter(function (s) { return dayKey(s.t) === todayKey; }));
+        var from = startOfWeek(Date.now());
+        var weekMinutes = sumMinutes(sessions.filter(function (s) { return s.t >= from; }));
+        var streak = streakDays(sessions);
+
+        el.streakHead.textContent = streak > 0
+            ? streak + (streak === 1 ? ' يوم' : ' أيام') + ' ورا بعض'
+            : 'ابدأ سلسلتك النهاردة';
+        el.statToday.textContent = String(todayMinutes);
+        el.statWeek.textContent = String(weekMinutes);
+        el.statStreak.textContent = String(streak);
+
+        if (run.rounds > 0) {
+            el.roundsLine.hidden = false;
+            el.roundsLine.textContent = run.rounds + ' جلسة خلصت من غير ما تقفل الصفحة';
+        } else {
+            el.roundsLine.hidden = true;
+            el.roundsLine.textContent = '';
+        }
+
+        var running = run.running;
+        el.mainBtn.textContent = running ? 'وقّف مؤقتًا' : (left < totalFor(run.mode) && left > 0 ? 'كمّل' : 'ابدأ');
+        el.focusMainBtn.textContent = running ? 'وقّف' : 'ابدأ';
+
+        el.chips.innerHTML = '';
+        settings.subjects.forEach(function (name) {
+            var chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'pomo-chip' + (name === settings.subject ? ' is-active' : '');
+            chip.setAttribute('aria-pressed', name === settings.subject ? 'true' : 'false');
+            chip.textContent = name;
+            chip.addEventListener('click', function () {
+                settings.subject = name;
+                saveSettings();
+                renderChrome();
+                renderTimer();
+            });
+            el.chips.appendChild(chip);
+        });
+
+        el.addSubjectBtn.disabled = !el.newSubject.value.trim();
+        el.logBtn.textContent = 'سجّل ' + settings.focus + ' دقيقة على ' + settings.subject;
+
+        el.focusValue.innerHTML = settings.focus + '<em>د</em>';
+        el.breakValue.innerHTML = settings.break + '<em>د</em>';
+        el.focusMinus.disabled = settings.focus <= 5;
+        el.focusPlus.disabled = settings.focus >= 90;
+        el.breakMinus.disabled = settings.break <= 1;
+        el.breakPlus.disabled = settings.break >= 30;
+
+        el.soundToggle.classList.toggle('is-on', settings.sound);
+        el.soundToggle.setAttribute('aria-checked', settings.sound ? 'true' : 'false');
+        var notifyOn = settings.notify && notifyState === 'granted';
+        el.notifyToggle.classList.toggle('is-on', notifyOn);
+        el.notifyToggle.setAttribute('aria-checked', notifyOn ? 'true' : 'false');
+        el.notifyHint.textContent = notifyState === 'granted'
+            ? 'الإشعارات شغالة.'
+            : notifyState === 'denied'
+                ? 'المتصفح رافض الإشعارات. الصوت لسه شغال.'
+                : notifyState === 'unsupported'
+                    ? 'الإشعارات مش متاحة هنا. الصوت لسه شغال.'
+                    : 'لسه محتاج إذن من المتصفح.';
+
+        var recent = sessions.slice().sort(function (a, b) { return b.t - a.t; }).slice(0, 8);
+        el.logList.innerHTML = '';
+        if (recent.length === 0) {
+            el.emptyLog.hidden = false;
+            el.logList.hidden = true;
+        } else {
+            el.emptyLog.hidden = true;
+            el.logList.hidden = false;
+            recent.forEach(function (session) {
+                var item = document.createElement('li');
+                item.className = 'pomo-item';
+                var main = document.createElement('span');
+                main.className = 'pomo-item-main';
+                var subject = document.createElement('span');
+                subject.className = 'pomo-item-subject';
+                subject.textContent = session.s;
+                var meta = document.createElement('span');
+                meta.className = 'pomo-item-meta';
+                meta.textContent = dateLabel(session.t) + ' · ' + timeLabel(session.t);
+                main.appendChild(subject);
+                main.appendChild(meta);
+                var minutes = document.createElement('span');
+                minutes.className = 'pomo-item-minutes';
+                minutes.innerHTML = session.m + '<em>د</em>';
+                var del = document.createElement('button');
+                del.type = 'button';
+                del.className = 'pomo-item-del';
+                del.setAttribute('aria-label', 'امسح جلسة ' + session.s);
+                del.textContent = '×';
+                del.addEventListener('click', function () {
+                    sessions = sessions.filter(function (s) { return s.i !== session.i; });
+                    saveSessions();
+                    renderChrome();
+                });
+                item.appendChild(main);
+                item.appendChild(minutes);
+                item.appendChild(del);
+                el.logList.appendChild(item);
+            });
+        }
+
+        if (!canSave) {
+            el.saveLine.hidden = false;
+            el.saveLine.className = 'pomo-save';
+            el.saveLine.textContent = 'المتصفح مش سايب للصفحة تحفظ على الجهاز من غير حساب. العداد شغال عادي، بس الجلسات والسلسلة هتتمسح أول ما تقفل الصفحة.';
+        } else {
+            el.saveLine.hidden = false;
+            el.saveLine.className = '';
+            el.saveLine.textContent = 'كل حاجة محفوظة على جهازك.';
+        }
+    }
+
+    /* ---------- sound ---------- */
+    var audioCtx = null;
+    function audio() {
+        try {
+            var Ctor = window.AudioContext || window.webkitAudioContext;
+            if (!Ctor) return null;
+            if (!audioCtx) audioCtx = new Ctor();
+            if (audioCtx.state === 'suspended') void audioCtx.resume();
+            return audioCtx;
+        } catch (e) {
+            return null;
+        }
+    }
+    function chime() {
+        var ctx = audio();
+        if (!ctx) return;
+        var now = ctx.currentTime;
+        [[659.25, 0], [987.77, 0.16]].forEach(function (note) {
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = note[0];
+            gain.gain.setValueAtTime(0.0001, now + note[1]);
+            gain.gain.exponentialRampToValueAtTime(0.075, now + note[1] + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + note[1] + 1.4);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + note[1]);
+            osc.stop(now + note[1] + 1.5);
+        });
+    }
+
+    /* ---------- notifications ---------- */
+    var notifyState = 'unknown';
+    function readNotifyState() {
+        try {
+            if (typeof Notification === 'undefined') notifyState = 'unsupported';
+            else if (Notification.permission === 'granted') notifyState = 'granted';
+            else if (Notification.permission === 'denied') notifyState = 'denied';
+            else notifyState = 'unknown';
+        } catch (e) {
+            notifyState = 'unsupported';
+        }
+    }
+    function pushNotice(title, body) {
+        try {
+            if (typeof Notification === 'undefined') return;
+            if (Notification.permission !== 'granted') return;
+            if (!settings.notify) return;
+            new Notification(title, { body: body, tag: 'pomo-session' });
+        } catch (e) {
+            notifyState = 'denied';
+        }
+    }
+    function askNotify() {
+        try {
+            if (typeof Notification === 'undefined') {
+                notifyState = 'unsupported';
+                renderChrome();
+                return;
+            }
+            Notification.requestPermission().then(function (permission) {
+                notifyState = permission === 'granted' ? 'granted' : permission === 'denied' ? 'denied' : 'unknown';
+                settings.notify = permission === 'granted';
+                saveSettings();
+                renderChrome();
+            }).catch(function () {
+                notifyState = 'denied';
+                renderChrome();
+            });
+        } catch (e) {
+            notifyState = 'unsupported';
+            renderChrome();
+        }
+    }
+
+    /* ---------- wake lock ---------- */
+    var wakeLock = null;
+    function keepAwake() {
+        try {
+            if (!navigator.wakeLock || wakeLock) return;
+            navigator.wakeLock.request('screen').then(function (lock) { wakeLock = lock; }).catch(function () {});
+        } catch (e) { /* not supported */ }
+    }
+    function releaseAwake() {
+        var lock = wakeLock;
+        wakeLock = null;
+        if (lock) { try { lock.release().catch(function () {}); } catch (e) { /* ignore */ } }
+    }
+
+    /* ---------- timer ---------- */
+    var tickTimer = 0;
+
+    function addSession(subject, minutes) {
+        var entry = { i: Math.random().toString(36).slice(2, 8), s: subject, m: minutes, t: Date.now() };
+        sessions = sessions.concat([entry]).slice(-MAX_SESSIONS);
+        saveSessions();
+    }
+
+    function finish() {
+        clearTimeout(tickTimer);
+        var wasFocus = run.mode === 'focus';
+        if (settings.sound) chime();
+        releaseAwake();
+        if (wasFocus) {
+            if (settings.subject) addSession(settings.subject, settings.focus);
+            var breakMs = settings.break * 60000;
+            run = { mode: 'break', running: true, endAt: Date.now() + breakMs, remaining: breakMs, rounds: run.rounds + 1 };
+            left = breakMs;
+            saveRun();
+            pushNotice('خلصت جلسة التركيز', 'خد راحة ' + settings.break + ' دقايق.');
+        } else {
+            var focusMs = settings.focus * 60000;
+            run = { mode: 'focus', running: false, endAt: null, remaining: focusMs, rounds: run.rounds };
+            left = focusMs;
+            saveRun();
+            pushNotice('خلصت الراحة', 'جاهز لجلسة تركيز جديدة؟');
+        }
+        renderChrome();
+        renderTimer();
+        tick();
+    }
+
+    function tick() {
+        clearTimeout(tickTimer);
+        if (!run.running || !run.endAt) return;
+        var endAt = run.endAt;
+        var step = function () {
+            var remaining = endAt - Date.now();
+            if (remaining <= 0) {
+                left = 0;
+                renderTimer();
+                finish();
+                return;
+            }
+            left = remaining;
+            renderTimer();
+            var toBoundary = remaining % 1000;
+            var wait = toBoundary === 0 ? 1000 : toBoundary;
+            tickTimer = setTimeout(step, Math.max(24, wait + 12));
+        };
+        step();
+    }
+
+    function start() {
+        if (settings.sound) audio();
+        var ms = left > 0 ? left : totalFor(run.mode);
+        run = { mode: run.mode, running: true, endAt: Date.now() + ms, remaining: ms, rounds: run.rounds };
+        saveRun();
+        keepAwake();
+        renderChrome();
+        tick();
+    }
+    function pause() {
+        clearTimeout(tickTimer);
+        releaseAwake();
+        run = { mode: run.mode, running: false, endAt: null, remaining: left, rounds: run.rounds };
+        saveRun();
+        renderChrome();
+        renderTimer();
+    }
+    function reset() {
+        clearTimeout(tickTimer);
+        releaseAwake();
+        left = totalFor(run.mode);
+        run = { mode: run.mode, running: false, endAt: null, remaining: left, rounds: run.rounds };
+        saveRun();
+        renderChrome();
+        renderTimer();
+    }
+    function skip() {
+        clearTimeout(tickTimer);
+        releaseAwake();
+        var nextMode = run.mode === 'focus' ? 'break' : 'focus';
+        var nextMs = totalFor(nextMode);
+        run = { mode: nextMode, running: false, endAt: null, remaining: nextMs, rounds: run.rounds };
+        left = nextMs;
+        saveRun();
+        renderChrome();
+        renderTimer();
+    }
+
+    function patchSettings(patch) {
+        Object.keys(patch).forEach(function (key) { settings[key] = patch[key]; });
+        saveSettings();
+        if (!run.running) {
+            left = totalFor(run.mode);
+            run = { mode: run.mode, running: false, endAt: null, remaining: left, rounds: run.rounds };
+            saveRun();
+        }
+        renderChrome();
+        renderTimer();
+    }
+
+    /* ---------- focus mode ---------- */
+    function enterFocus() {
+        el.app.hidden = true;
+        el.focusView.hidden = false;
+        try {
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen().catch(function () {});
+            }
+        } catch (e) { /* ignore */ }
+        renderTimer();
+    }
+    function leaveFocus() {
+        el.focusView.hidden = true;
+        el.app.hidden = false;
+        try {
+            if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+        } catch (e) { /* ignore */ }
+        renderTimer();
+    }
+
+    /* ---------- wire up ---------- */
+    el.mainBtn.addEventListener('click', function () { if (run.running) pause(); else start(); });
+    el.focusMainBtn.addEventListener('click', function () { if (run.running) pause(); else start(); });
+    el.resetBtn.addEventListener('click', reset);
+    el.skipBtn.addEventListener('click', skip);
+    el.focusBtn.addEventListener('click', enterFocus);
+    el.focusExit.addEventListener('click', leaveFocus);
+
+    el.logBtn.addEventListener('click', function () {
+        addSession(settings.subject, settings.focus);
+        renderChrome();
+    });
+    el.newSubject.addEventListener('input', function () {
+        el.addSubjectBtn.disabled = !el.newSubject.value.trim();
+    });
+    el.newSubject.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') addSubject();
+    });
+    function addSubject() {
+        var name = el.newSubject.value.trim().slice(0, 18);
+        if (!name) return;
+        if (settings.subjects.indexOf(name) < 0) settings.subjects = settings.subjects.concat([name]);
+        settings.subject = name;
+        saveSettings();
+        el.newSubject.value = '';
+        renderChrome();
+        renderTimer();
+    }
+    el.addSubjectBtn.addEventListener('click', addSubject);
+
+    el.focusMinus.addEventListener('click', function () { patchSettings({ focus: Math.max(5, settings.focus - 5) }); });
+    el.focusPlus.addEventListener('click', function () { patchSettings({ focus: Math.min(90, settings.focus + 5) }); });
+    el.breakMinus.addEventListener('click', function () { patchSettings({ break: Math.max(1, settings.break - 1) }); });
+    el.breakPlus.addEventListener('click', function () { patchSettings({ break: Math.min(30, settings.break + 1) }); });
+    el.soundToggle.addEventListener('click', function () { patchSettings({ sound: !settings.sound }); });
+    el.notifyToggle.addEventListener('click', function () {
+        if (!settings.notify || notifyState !== 'granted') {
+            settings.notify = true;
+            saveSettings();
+            askNotify();
+        } else {
+            settings.notify = false;
+            saveSettings();
+            renderChrome();
+        }
+    });
+
+    document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible' && run.running) {
+            clearTimeout(tickTimer);
+            tick();
+        }
+    });
+
+    /* ---------- boot ---------- */
+    readNotifyState();
+
+    if (run.running && run.endAt) {
+        var remaining = run.endAt - Date.now();
+        if (remaining > 0) {
+            left = remaining;
+        } else {
+            left = totalFor(run.mode);
+            run = { mode: run.mode, running: false, endAt: null, remaining: left, rounds: run.rounds };
+            saveRun();
+        }
+    } else {
+        var stored = Number(run.remaining);
+        left = stored > 0 ? stored : totalFor(run.mode);
+    }
+
+    renderChrome();
+    renderTimer();
+    if (run.running) tick();
+
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+            navigator.serviceWorker.register('sw.js').catch(function () {});
+        });
+    }
+})();
+</script>
+</body>
+</html>
