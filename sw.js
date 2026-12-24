@@ -1,5 +1,5 @@
 /* Offline shell for the Pomodoro app. Nothing is sent anywhere. */
-var CACHE = 'pomo-shell-v4';
+var CACHE = 'pomo-shell-v5';
 var SHELL = [
     './',
     './index.html',
