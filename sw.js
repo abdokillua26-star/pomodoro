@@ -1,5 +1,5 @@
 /* Offline shell for the Pomodoro app. Nothing is sent anywhere. */
-var CACHE = 'pomo-shell-v1';
+var CACHE = 'pomo-shell-v2';
 var SHELL = [
     './',
     './index.html',
@@ -14,12 +14,35 @@ var SHELL = [
     './icons/favicon.ico'
 ];
 
+
+// The page pulls its two typefaces from Google Fonts, so the first visit can
+// download them before this worker is in control. Warm them at install time so
+// the Arabic and Latin text still renders correctly with no connection.
+var FONT_CSS = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap';
+
+function warmFonts(cache) {
+    return fetch(FONT_CSS, { mode: 'cors' }).then(function (response) {
+        return response && response.ok ? response.text() : '';
+    }).then(function (css) {
+        if (!css) return;
+        var pattern = /\/\*\s*(arabic|latin)\s*\*\/\s*@font-face\s*\{[^}]*?url\((https:\/\/fonts\.gstatic\.com[^)]+?)\)/g;
+        var urls = [];
+        var match;
+        while ((match = pattern.exec(css))) {
+            if (urls.indexOf(match[2]) === -1) urls.push(match[2]);
+        }
+        return Promise.all(urls.map(function (url) {
+            return cache.add(new Request(url, { mode: 'cors' })).catch(function () {});
+        }));
+    }).catch(function () { /* offline install still keeps the shell */ });
+}
+
 self.addEventListener('install', function (event) {
     event.waitUntil(
         caches.open(CACHE).then(function (cache) {
             return Promise.all(SHELL.map(function (path) {
                 return cache.add(new Request(path, { cache: 'reload' })).catch(function () { /* a missing extra file must not block install */ });
-            }));
+            })).then(function () { return warmFonts(cache); });
         }).then(function () { return self.skipWaiting(); })
     );
 });
