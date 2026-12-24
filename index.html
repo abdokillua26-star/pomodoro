@@ -5,13 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080506">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="مؤقت بومودورو للدراسة: جلسات تركيز، راحات، وتسجيل للمواد. كل حاجة بتتحفظ على جهازك.">
-<title>بومودورو — ركّز وسجّل كل جلسة</title>
+<meta name="description" content="مؤقت بومودورو عربي للدراسة: جلسات تركيز وراحات، تسجيل المواد، وحصيلة اليوم والأسبوع. يشتغل من غير نت وكل حاجة محفوظة على جهازك.">
+<title>بومودورو — مؤقت دراسة عربي للتركيز وتسجيل جلسات المذاكرة</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="بومودورو">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://pomodoro-dusky-rho.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="بومودورو">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:url" content="https://pomodoro-dusky-rho.vercel.app/">
+<meta property="og:title" content="بومودورو — مؤقت دراسة عربي للتركيز وتسجيل جلسات المذاكرة">
+<meta property="og:description" content="مؤقت بومودورو عربي للدراسة: جلسات تركيز وراحات، تسجيل المواد، وحصيلة اليوم والأسبوع. يشتغل من غير نت وكل حاجة محفوظة على جهازك.">
+<meta property="og:image" content="https://pomodoro-dusky-rho.vercel.app/icons/icon-512.png">
+<meta property="og:image:alt" content="أيقونة تطبيق بومودورو: كتاب مفتوح جوه دايرة مؤقت حمراء">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="بومودورو — مؤقت دراسة عربي">
+<meta name="twitter:description" content="جلسات تركيز وراحات، تسجيل المواد، وحصيلة اليوم والأسبوع. يشتغل من غير نت.">
+<meta name="twitter:image" content="https://pomodoro-dusky-rho.vercel.app/icons/icon-512.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -72,7 +85,7 @@ body { background: #080506; }
 }
 
 .pomo-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.pomo-brand { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; letter-spacing: 0; }
+.pomo-brand { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0; }
 .pomo-brand i {
     width: 7px; height: 7px; border-radius: 50%;
     background: var(--pomo-red);
@@ -380,6 +393,7 @@ body { background: #080506; }
 .pomo-switch-knob { width: 22px; height: 22px; border-radius: 50%; background: #fff2f3; transition: transform 160ms ease; }
 .pomo-switch.is-on .pomo-switch-knob { transform: translateX(-20px); }
 
+.pomo-about-p { margin: 0 0 10px; font-size: 12px; line-height: 1.9; color: var(--pomo-dim); }
 .pomo-foot { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--pomo-line); }
 .pomo-foot p { margin: 0; font-size: 11px; color: var(--pomo-faint); line-height: 1.7; }
 .pomo-save { color: var(--pomo-red-soft); }
@@ -447,7 +461,7 @@ body { background: #080506; }
   <div class="pomo-glow" aria-hidden="true"></div>
   <div class="pomo-wrap">
     <header class="pomo-head">
-      <span class="pomo-brand"><i aria-hidden="true"></i>بومودورو</span>
+      <h1 class="pomo-brand"><i aria-hidden="true"></i>بومودورو</h1>
       <span class="pomo-streak" id="streakHead">ابدأ سلسلتك النهاردة</span>
     </header>
 
@@ -514,6 +528,15 @@ body { background: #080506; }
         <span class="pomo-toggle-text"><span class="pomo-toggle-label">الإشعارات</span><span class="pomo-toggle-hint" id="notifyHint">لسه محتاج إذن من المتصفح.</span></span>
         <button type="button" role="switch" aria-checked="false" aria-label="الإشعارات" class="pomo-switch" id="notifyToggle"><span class="pomo-switch-knob"></span></button>
       </div>
+    </section>
+
+
+    <section class="pomo-section pomo-about" aria-label="عن التطبيق">
+      <div class="pomo-section-head"><h2 class="pomo-section-title">عن التطبيق</h2></div>
+      <p class="pomo-about-p">بومودورو مؤقت دراسة بالعربي بيشتغل بطريقة البومودورو: بتحدد مدة التركيز (٢٥ دقيقة افتراضيًا) ومدة الراحة (٥ دقايق)، والتطبيق بيعدّ الوقت ويسجّل الجلسة لوحده على المادة اللي اخترتها، فمش محتاج تكتب حاجة بنفسك.</p>
+      <p class="pomo-about-p">بعد كل جلسة بتشوف حصيلة اليوم والأسبوع وعدد الأيام اللي ذاكرت فيها ورا بعض، وتقدر تضيف موادك وتعدّل مدة التركيز والراحة في أي وقت.</p>
+      <p class="pomo-about-p">التطبيق بيتثبت على الشاشة الرئيسية كتطبيق، ويفتح ويشتغل من غير نت بعد أول زيارة. مفيش حساب ولا تسجيل، وكل البيانات — المواد والجلسات والإعدادات — بتتحفظ على جهازك في المتصفح ومش بتتبعت لأي مكان.</p>
+      <p class="pomo-about-p">مناسب لطلاب الثانوية والجامعة، ولأي حد بيذاكر أو بيشتغل على مهام طويلة وعايز يقسّم وقته لجلسات تركيز وراحات قصيرة.</p>
     </section>
 
     <footer class="pomo-foot">
@@ -1237,6 +1260,22 @@ body { background: #080506; }
         });
     }
 })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "بومودورو",
+  "alternateName": "Pomodoro study timer",
+  "url": "https://pomodoro-dusky-rho.vercel.app/",
+  "description": "مؤقت بومودورو عربي للدراسة: جلسات تركيز وراحات، تسجيل المواد، وحصيلة اليوم والأسبوع. يشتغل من غير نت وكل حاجة محفوظة على جهازك.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ar",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EGP" },
+  "image": "https://pomodoro-dusky-rho.vercel.app/icons/icon-512.png"
+}
 </script>
 </body>
 </html>

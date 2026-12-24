@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pomodoro-dusky-rho.vercel.app/sitemap.xml
