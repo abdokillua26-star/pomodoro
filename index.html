@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080506">
 <meta name="color-scheme" content="dark">
@@ -25,14 +26,14 @@
 <meta name="twitter:title" content="بومودورو — مؤقت مذاكرة عربي">
 <meta name="twitter:description" content="مؤقت بومودورو عربي مجاني للدراسة: جلسات تركيز وراحات، ويسجّل كل جلسة على المادة اللي تختارها. كل جلساتك محفوظة على جهازك، والتطبيق يشتغل من غير نت.">
 <meta name="twitter:image" content="https://pomodoro-dusky-rho.vercel.app/icons/icon-512.png">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
-<link rel="apple-touch-icon" sizes="167x167" href="icons/icon-167.png">
-<link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">
-<link rel="apple-touch-icon" sizes="120x120" href="icons/icon-120.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="167x167" href="/icons/icon-167.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-152.png">
+<link rel="apple-touch-icon" sizes="120x120" href="/icons/icon-120.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap">
@@ -398,6 +399,37 @@ body { background: #080506; }
 .pomo-foot p { margin: 0; font-size: 11px; color: var(--pomo-faint); line-height: 1.7; }
 .pomo-save { color: var(--pomo-red-soft); }
 
+/* Study rooms */
+.pomo-room-note { margin: 0 0 12px; font-size: 11px; line-height: 1.9; color: var(--pomo-faint); }
+.pomo-room-note .pomo-room-code { font-size: 15px; letter-spacing: 0.08em; }
+.pomo-room-row { display: flex; gap: 8px; align-items: center; }
+.pomo-room-row .pomo-input { min-height: 44px; }
+.pomo-room-create { width: 100%; margin-bottom: 10px; }
+.pomo-room-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.pomo-room-code { font-family: var(--pomo-num); font-size: 22px; letter-spacing: 0.16em; color: #ffd9de; text-shadow: 0 0 18px rgba(255, 46, 77, 0.35); }
+.pomo-room-badge { font-size: 11px; color: var(--pomo-faint); }
+.pomo-room-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.pomo-room-actions .pomo-ghost { font-size: 12px; padding: 0 8px; }
+.pomo-room-status { margin: 12px 0 0; font-size: 11px; color: var(--pomo-faint); }
+.pomo-room-members { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.pomo-member { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--pomo-line); font-size: 12px; color: var(--pomo-dim); }
+.pomo-member i { width: 5px; height: 5px; border-radius: 50%; background: #57d18f; box-shadow: 0 0 8px rgba(87, 209, 143, 0.8); }
+.pomo-member em { font-style: normal; font-size: 10px; color: var(--pomo-red-soft); }
+.pomo-member.is-me { color: #ffd9de; border-color: rgba(255, 46, 77, 0.4); }
+.pomo-member.is-host i { background: var(--pomo-red); box-shadow: 0 0 8px rgba(255, 46, 77, 0.8); }
+.pomo-room-name { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.pomo-room-name span { font-size: 12px; color: var(--pomo-faint); white-space: nowrap; }
+.pomo-room-name .pomo-input { min-height: 40px; }
+.pomo-chat { margin-top: 14px; border: 1px solid var(--pomo-line); border-radius: 14px; background: rgba(255, 255, 255, 0.02); overflow: hidden; }
+.pomo-chat-log { max-height: 220px; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.pomo-msg { font-size: 13px; line-height: 1.7; color: var(--pomo-ink); word-break: break-word; }
+.pomo-msg-name { color: var(--pomo-red-soft); font-weight: 600; margin-inline-end: 6px; font-size: 12px; }
+.pomo-msg--sys { font-size: 11px; color: var(--pomo-faint); text-align: center; }
+.pomo-chat-form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--pomo-line); }
+.pomo-chat-form .pomo-input { min-height: 42px; }
+.pomo-chat-send { flex: 0 0 auto; }
+.pomo-roomline { margin: 10px 0 0; text-align: center; font-size: 11px; color: var(--pomo-red-soft); }
+
 /* Focus mode */
 .pomo-app--focus {
     display: flex;
@@ -483,6 +515,59 @@ body { background: #080506; }
       <div class="pomo-stat"><span class="pomo-stat-value" id="statStreak">0</span><span class="pomo-stat-label">أيام ورا بعض</span></div>
     </section>
 
+    <p class="pomo-roomline" id="roomLine" hidden></p>
+
+    <section class="pomo-section" id="roomsSection" aria-label="غرف المذاكرة">
+      <div class="pomo-section-head">
+        <h2 class="pomo-section-title">غرف المذاكرة</h2>
+        <span class="pomo-section-note">مؤقت واحد للكل</span>
+      </div>
+
+      <div id="roomsIdle">
+        <p class="pomo-room-note" id="roomTip">اعمل غرفة وابعت الكود أو اللينك لأي حد يذاكر معاك على نفس المؤقت. أي حد يعرف الكود أو اللينك يقدر يدخل الغرفة، ومفيش قايمة غرف جوه التطبيق، والرسائل بتوصل للي في الغرفة في اللحظة دي ومش بتتحفظ.</p>
+        <button type="button" class="pomo-primary pomo-room-create" id="createRoomBtn">اعمل غرفة</button>
+        <div class="pomo-room-row">
+          <input class="pomo-input" id="joinCode" placeholder="عندك كود؟ اكتبه هنا" aria-label="كود الغرفة" maxlength="80" autocapitalize="none" autocorrect="off" spellcheck="false">
+          <button type="button" class="pomo-ghost pomo-chat-send" id="joinRoomBtn">ادخل</button>
+        </div>
+      </div>
+
+      <div id="roomsJoinCard" hidden>
+        <p class="pomo-room-note">انت داخل غرفة <b class="pomo-room-code" id="joinCardCode"></b> — اكتب اسمك وادخل.</p>
+        <div class="pomo-room-row">
+          <input class="pomo-input" id="joinName" placeholder="اسمك" aria-label="اسمك في الغرفة" maxlength="16">
+          <button type="button" class="pomo-ghost pomo-chat-send" id="joinGoBtn">ادخل الغرفة</button>
+        </div>
+        <button type="button" class="pomo-ghost pomo-log" id="joinCancelBtn">إلغاء</button>
+      </div>
+
+      <div id="roomsPanel" hidden>
+        <div class="pomo-room-head">
+          <span class="pomo-room-code" id="roomCodeText"></span>
+          <span class="pomo-room-badge">كود الغرفة</span>
+        </div>
+        <div class="pomo-room-actions">
+          <button type="button" class="pomo-ghost" id="copyCodeBtn">انسخ الكود</button>
+          <button type="button" class="pomo-ghost" id="copyLinkBtn">انسخ اللينك</button>
+          <button type="button" class="pomo-ghost" id="shareRoomBtn">ابعت دعوة</button>
+        </div>
+        <p class="pomo-room-status" id="roomStatus"></p>
+        <div class="pomo-room-members" id="roomMembers"></div>
+        <div class="pomo-room-name">
+          <span>اسمك</span>
+          <input class="pomo-input" id="roomName" maxlength="16" aria-label="اسمك في الغرفة">
+        </div>
+        <div class="pomo-chat">
+          <div class="pomo-chat-log" id="chatLog" aria-live="polite"></div>
+          <form class="pomo-chat-form" id="chatForm">
+            <input class="pomo-input" id="chatInput" placeholder="اكتب رسالة" aria-label="رسالة" maxlength="400" autocomplete="off">
+            <button type="submit" class="pomo-ghost pomo-chat-send" id="chatSendBtn">ابعت</button>
+          </form>
+        </div>
+        <button type="button" class="pomo-ghost pomo-log" id="leaveRoomBtn">اخرج من الغرفة</button>
+      </div>
+    </section>
+
     <section class="pomo-section" aria-label="تسجيل الجلسات">
       <div class="pomo-section-head">
         <h2 class="pomo-section-title">سجّل جلسة</h2>
@@ -535,12 +620,13 @@ body { background: #080506; }
       <div class="pomo-section-head"><h2 class="pomo-section-title">عن التطبيق</h2></div>
       <p class="pomo-about-p">بومودورو مؤقت دراسة بالعربي بيشتغل بطريقة البومودورو: بتحدد مدة التركيز (٢٥ دقيقة افتراضيًا) ومدة الراحة (٥ دقايق)، والتطبيق بيعدّ الوقت ويسجّل الجلسة لوحده على المادة اللي اخترتها، فمش محتاج تكتب حاجة بنفسك.</p>
       <p class="pomo-about-p">بعد كل جلسة بتشوف حصيلة اليوم والأسبوع وعدد الأيام اللي ذاكرت فيها ورا بعض، وتقدر تضيف موادك وتعدّل مدة التركيز والراحة في أي وقت.</p>
-      <p class="pomo-about-p">التطبيق بيتثبت على الشاشة الرئيسية كتطبيق، ويفتح ويشتغل من غير نت بعد أول زيارة. مفيش حساب ولا تسجيل، وكل البيانات — المواد والجلسات والإعدادات — بتتحفظ على جهازك في المتصفح ومش بتتبعت لأي مكان.</p>
+      <p class="pomo-about-p">وفي غرف المذاكرة تقدر تفتح غرفة، وتاخد كود ولينك تبعته لأي حد؛ اللي يدخل يشوف نفس المؤقت ويقدر يتكلم في الشات، والمضيف هو اللي بيبدأ ويوقف ويحوّل بين التركيز والراحة. أي حد يعرف كود الغرفة أو لينكها يقدر يدخلها، والرسائل بتوصل للي في الغرفة في اللحظة دي ومش بتتحفظ.</p>
+      <p class="pomo-about-p">التطبيق بيتثبت على الشاشة الرئيسية كتطبيق، ويفتح ويشتغل من غير نت بعد أول زيارة، وده بيسري على المؤقت لوحده وعلى الغرف اللي انت فيها. مفيش حساب ولا تسجيل، وكل البيانات — المواد والجلسات والإعدادات — بتتحفظ على جهازك في المتصفح ومش بتتبعت لأي مكان.</p>
       <p class="pomo-about-p">مناسب لطلاب الثانوية والجامعة، ولأي حد بيذاكر أو بيشتغل على مهام طويلة وعايز يقسّم وقته لجلسات تركيز وراحات قصيرة.</p>
     </section>
 
     <footer class="pomo-foot">
-      <p>مفيش حساب، ومفيش داتا بتتبعت.</p>
+      <p>مفيش حساب. جلساتك وإعداداتك على جهازك، ومش بتتبعت لأي مكان إلا لو انت اللي فتحت غرفة مذاكرة.</p>
       <p id="saveLine" hidden></p>
     </footer>
   </div>
@@ -684,6 +770,8 @@ body { background: #080506; }
         : [];
     var run = mergeRun(read(K.run, null));
     var left = 0;
+    var finishedAt = 0;
+    var finishedMinutes = 0;
 
     function saveSettings() { write(K.settings, settings); }
     function saveSessions() { write(K.sessions, sessions); }
@@ -828,24 +916,25 @@ body { background: #080506; }
         return (mode === 'break' ? settings.break : settings.focus) * 60000;
     }
 
-    function paintTimer(view) {
-        var parts = clockParts(left);
+    function paintTimer(view, state) {
+        var parts = clockParts(state.left);
         var text = parts[0] + parts[1];
         for (var i = 0; i < 4; i++) setCard(view.cards[i], text.charAt(i));
-        var label = run.mode === 'break' ? 'راحة' : 'تركيز';
+        var label = state.mode === 'break' ? 'راحة' : 'تركيز';
         view.phaseLabel.textContent = label;
-        view.dot.className = run.mode === 'break' ? 'is-break' : 'is-focus';
-        view.sr.textContent = label + '، باقي ' + Math.ceil(left / 60000) + ' دقيقة';
-        var total = totalFor(run.mode);
-        var fraction = total > 0 ? Math.min(1, Math.max(0, left / total)) : 0;
-        view.bar.className = run.mode === 'break' ? 'is-break' : 'is-focus';
+        view.dot.className = state.mode === 'break' ? 'is-break' : 'is-focus';
+        view.sr.textContent = label + '، باقي ' + Math.ceil(state.left / 60000) + ' دقيقة';
+        var total = totalFor(state.mode);
+        var fraction = total > 0 ? Math.min(1, Math.max(0, state.left / total)) : 0;
+        view.bar.className = state.mode === 'break' ? 'is-break' : 'is-focus';
         view.bar.style.width = (fraction * 100) + '%';
-        view.subject.textContent = settings.subject;
+        view.subject.textContent = state.subject;
     }
 
     function renderTimer() {
-        paintTimer(timerMain);
-        paintTimer(timerFocus);
+        var view = currentView();
+        paintTimer(timerMain, view);
+        paintTimer(timerFocus, view);
     }
 
     function renderChrome() {
@@ -871,8 +960,15 @@ body { background: #080506; }
         }
 
         var running = run.running;
-        el.mainBtn.textContent = running ? 'وقّف مؤقتًا' : (left < totalFor(run.mode) && left > 0 ? 'كمّل' : 'ابدأ');
-        el.focusMainBtn.textContent = running ? 'وقّف' : 'ابدأ';
+        var guest = !!(shared && !shared.host);
+        el.mainBtn.disabled = guest;
+        el.resetBtn.disabled = guest;
+        el.skipBtn.disabled = guest;
+        el.focusMainBtn.disabled = guest;
+        el.mainBtn.textContent = guest
+            ? 'المضيف بيدير المؤقت'
+            : (running ? 'وقّف مؤقتًا' : (left < totalFor(run.mode) && left > 0 ? 'كمّل' : 'ابدأ'));
+        el.focusMainBtn.textContent = guest ? 'المضيف بيدير المؤقت' : (running ? 'وقّف' : 'ابدأ');
 
         el.chips.innerHTML = '';
         settings.subjects.forEach(function (name) {
@@ -884,6 +980,7 @@ body { background: #080506; }
             chip.addEventListener('click', function () {
                 settings.subject = name;
                 saveSettings();
+                hostSync();
                 renderChrome();
                 renderTimer();
             });
@@ -1071,6 +1168,8 @@ body { background: #080506; }
         releaseAwake();
         if (wasFocus) {
             if (settings.subject) addSession(settings.subject, settings.focus);
+            finishedAt = Date.now();
+            finishedMinutes = settings.focus;
             var breakMs = settings.break * 60000;
             run = { mode: 'break', running: true, endAt: Date.now() + breakMs, remaining: breakMs, rounds: run.rounds + 1 };
             left = breakMs;
@@ -1083,6 +1182,7 @@ body { background: #080506; }
             saveRun();
             pushNotice('خلصت الراحة', 'جاهز لجلسة تركيز جديدة؟');
         }
+        hostSync();
         renderChrome();
         renderTimer();
         tick();
@@ -1115,6 +1215,7 @@ body { background: #080506; }
         run = { mode: run.mode, running: true, endAt: Date.now() + ms, remaining: ms, rounds: run.rounds };
         saveRun();
         keepAwake();
+        hostSync();
         renderChrome();
         tick();
     }
@@ -1123,6 +1224,7 @@ body { background: #080506; }
         releaseAwake();
         run = { mode: run.mode, running: false, endAt: null, remaining: left, rounds: run.rounds };
         saveRun();
+        hostSync();
         renderChrome();
         renderTimer();
     }
@@ -1132,6 +1234,7 @@ body { background: #080506; }
         left = totalFor(run.mode);
         run = { mode: run.mode, running: false, endAt: null, remaining: left, rounds: run.rounds };
         saveRun();
+        hostSync();
         renderChrome();
         renderTimer();
     }
@@ -1143,6 +1246,7 @@ body { background: #080506; }
         run = { mode: nextMode, running: false, endAt: null, remaining: nextMs, rounds: run.rounds };
         left = nextMs;
         saveRun();
+        hostSync();
         renderChrome();
         renderTimer();
     }
@@ -1155,6 +1259,7 @@ body { background: #080506; }
             run = { mode: run.mode, running: false, endAt: null, remaining: left, rounds: run.rounds };
             saveRun();
         }
+        hostSync();
         renderChrome();
         renderTimer();
     }
@@ -1180,10 +1285,11 @@ body { background: #080506; }
     }
 
     /* ---------- wire up ---------- */
-    el.mainBtn.addEventListener('click', function () { if (run.running) pause(); else start(); });
-    el.focusMainBtn.addEventListener('click', function () { if (run.running) pause(); else start(); });
-    el.resetBtn.addEventListener('click', reset);
-    el.skipBtn.addEventListener('click', skip);
+    function hostOnly() { return !(shared && !shared.host); }
+    el.mainBtn.addEventListener('click', function () { if (!hostOnly()) return; if (run.running) pause(); else start(); });
+    el.focusMainBtn.addEventListener('click', function () { if (!hostOnly()) return; if (run.running) pause(); else start(); });
+    el.resetBtn.addEventListener('click', function () { if (hostOnly()) reset(); });
+    el.skipBtn.addEventListener('click', function () { if (hostOnly()) skip(); });
     el.focusBtn.addEventListener('click', enterFocus);
     el.focusExit.addEventListener('click', leaveFocus);
 
@@ -1203,6 +1309,7 @@ body { background: #080506; }
         if (settings.subjects.indexOf(name) < 0) settings.subjects = settings.subjects.concat([name]);
         settings.subject = name;
         saveSettings();
+        hostSync();
         el.newSubject.value = '';
         renderChrome();
         renderTimer();
@@ -1233,6 +1340,69 @@ body { background: #080506; }
         }
     });
 
+    /* ---------- study rooms bridge ---------- */
+    var shared = null;
+    var sharedTick = 0;
+
+    function currentView() {
+        if (shared) {
+            var ms = shared.running && shared.at
+                ? Math.max(0, shared.leftMs - (Date.now() - shared.at))
+                : Math.max(0, shared.leftMs);
+            return { mode: shared.mode, left: ms, subject: shared.subject || settings.subject };
+        }
+        return { mode: run.mode, left: left, subject: settings.subject };
+    }
+
+    function hostSync() {
+        try {
+            if (window.PomoRooms && window.PomoRooms.onLocalTimerChange) window.PomoRooms.onLocalTimerChange();
+        } catch (e) { /* rooms script not loaded */ }
+    }
+
+    window.PomoApp = {
+        getState: function () {
+            var ms = run.running && run.endAt ? Math.max(0, run.endAt - Date.now()) : Math.max(0, left);
+            return {
+                mode: run.mode,
+                running: !!run.running,
+                leftMs: ms,
+                durMs: totalFor(run.mode),
+                subject: settings.subject,
+                focus: settings.focus,
+                break: settings.break,
+                finishedAt: finishedAt,
+                finishedMinutes: finishedMinutes
+            };
+        },
+        setShared: function (state) {
+            shared = state || null;
+            clearInterval(sharedTick);
+            sharedTick = 0;
+            if (shared && shared.running) {
+                sharedTick = setInterval(function () {
+                    if (!shared || !shared.running) {
+                        clearInterval(sharedTick);
+                        sharedTick = 0;
+                        return;
+                    }
+                    renderTimer();
+                }, 250);
+            }
+            renderChrome();
+            renderTimer();
+        },
+        logShared: function (subject, minutes) {
+            addSession(subject || settings.subject, minutes);
+            renderChrome();
+        },
+        phaseAlert: function (mode) {
+            if (settings.sound) chime();
+            if (mode === 'break') pushNotice('وقت الراحة', 'خلصت جلسة التركيز، خد راحتك.');
+            else pushNotice('وقت التركيز', 'الراحة خلصت، يلا جلسة جديدة.');
+        }
+    };
+
     /* ---------- boot ---------- */
     readNotifyState();
 
@@ -1261,6 +1431,8 @@ body { background: #080506; }
     }
 })();
 </script>
+<script src="/mqtt-lite.js" defer></script>
+<script src="/rooms.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

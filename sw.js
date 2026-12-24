@@ -1,8 +1,11 @@
-/* Offline shell for the Pomodoro app. Nothing is sent anywhere. */
-var CACHE = 'pomo-shell-v5';
+/* Offline shell for the Pomodoro app. Solo use sends nothing; a study room is
+   the only part that talks to the network, and it does that from rooms.js. */
+var CACHE = 'pomo-shell-v6';
 var SHELL = [
     './',
     './index.html',
+    './rooms.js',
+    './mqtt-lite.js',
     './manifest.webmanifest',
     './icons/icon-192.png',
     './icons/icon-512.png',
