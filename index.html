@@ -85,6 +85,37 @@ body { background: #080506; }
     padding: calc(22px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(34px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));
 }
 
+.pomo-update {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    padding-block-start: calc(12px + env(safe-area-inset-top, 0px));
+    background: linear-gradient(180deg, #ff2e4d, #cf1634);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 10px 26px rgba(255, 46, 77, 0.38);
+}
+.pomo-update-text { line-height: 1.4; }
+.pomo-update-btn {
+    flex: none;
+    border: 0;
+    border-radius: 999px;
+    background: #fff;
+    color: #b3122c;
+    font: inherit;
+    font-weight: 700;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+.pomo-update-btn[disabled] { opacity: 0.7; cursor: default; }
+body.pomo-has-update { padding-block-start: 64px; }
 .pomo-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .pomo-brand { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0; }
 .pomo-brand i {
@@ -488,6 +519,11 @@ body { background: #080506; }
 </style>
 </head>
 <body>
+
+<div class="pomo-update" id="updateBanner" hidden role="status" aria-live="polite">
+  <span class="pomo-update-text">فيه نسخة جديدة من التطبيق</span>
+  <button type="button" class="pomo-update-btn" id="updateBtn">حدّث دلوقتي</button>
+</div>
 
 <div class="pomo-app" id="app" dir="rtl" lang="ar">
   <div class="pomo-glow" aria-hidden="true"></div>
@@ -1424,9 +1460,53 @@ body { background: #080506; }
     renderTimer();
     if (run.running) tick();
 
+    var updateBanner = document.getElementById('updateBanner');
+    var updateBtn = document.getElementById('updateBtn');
+    var waitingWorker = null;
+    var reloadingForUpdate = false;
+
+    function offerUpdate(registration) {
+        if (!registration || !registration.waiting) return;
+        if (!navigator.serviceWorker.controller) return;
+        waitingWorker = registration.waiting;
+        if (!updateBanner || !updateBanner.hidden) return;
+        updateBanner.hidden = false;
+        document.body.classList.add('pomo-has-update');
+    }
+
+    if (updateBtn) {
+        updateBtn.addEventListener('click', function () {
+            reloadingForUpdate = true;
+            updateBtn.disabled = true;
+            updateBtn.textContent = 'بنجهّز النسخة…';
+            if (waitingWorker) {
+                waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+                setTimeout(function () { window.location.reload(); }, 2500);
+            } else {
+                window.location.reload();
+            }
+        });
+    }
+
     if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+            if (reloadingForUpdate) window.location.reload();
+        });
         window.addEventListener('load', function () {
-            navigator.serviceWorker.register('sw.js').catch(function () {});
+            navigator.serviceWorker.register('sw.js').then(function (registration) {
+                offerUpdate(registration);
+                registration.addEventListener('updatefound', function () {
+                    var fresh = registration.installing;
+                    if (!fresh) return;
+                    fresh.addEventListener('statechange', function () {
+                        if (fresh.state === 'installed') offerUpdate(registration);
+                    });
+                });
+                document.addEventListener('visibilitychange', function () {
+                    if (!document.hidden) registration.update().catch(function () {});
+                });
+                setInterval(function () { registration.update().catch(function () {}); }, 900000);
+            }).catch(function () {});
         });
     }
 })();

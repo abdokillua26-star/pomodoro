@@ -1,6 +1,6 @@
 /* Offline shell for the Pomodoro app. Solo use sends nothing; a study room is
    the only part that talks to the network, and it does that from rooms.js. */
-var CACHE = 'pomo-shell-v6';
+var CACHE = 'pomo-shell-v7';
 var SHELL = [
     './',
     './index.html',
@@ -50,8 +50,17 @@ self.addEventListener('install', function (event) {
             return Promise.all(SHELL.map(function (path) {
                 return cache.add(new Request(path, { cache: 'reload' })).catch(function () { /* a missing extra file must not block install */ });
             })).then(function () { return warmFonts(cache); });
-        }).then(function () { return self.skipWaiting(); })
+        })
     );
+});
+
+// A new version waits until the page asks for it, so an open tab can offer
+// the update instead of switching under the person mid-session.
+self.addEventListener('message', function (event) {
+    var data = event.data;
+    if (data === 'SKIP_WAITING' || (data && data.type === 'SKIP_WAITING')) {
+        self.skipWaiting();
+    }
 });
 
 self.addEventListener('activate', function (event) {
