@@ -83,39 +83,64 @@ body { background: #080506; }
     max-width: 560px;
     margin: 0 auto;
     padding: calc(22px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(34px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));
+    transition: padding-block-start 320ms ease;
 }
 
+/* Update notice: a small notch hanging at the top of the screen */
 .pomo-update {
     position: fixed;
-    inset-block-start: 0;
+    inset-block-start: calc(10px + env(safe-area-inset-top, 0px));
     inset-inline: 0;
-    z-index: 60;
-    display: flex;
+    margin-inline: auto;
+    width: fit-content;
+    max-width: min(92vw, 360px);
+    z-index: 90;
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
     gap: 10px;
-    padding: 12px 14px;
-    padding-block-start: calc(12px + env(safe-area-inset-top, 0px));
-    background: linear-gradient(180deg, #ff2e4d, #cf1634);
+    padding: 7px 8px 7px 16px;
+    border-radius: 999px;
+    background: rgba(18, 18, 20, 0.94);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
     color: #fff;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
-    box-shadow: 0 10px 26px rgba(255, 46, 77, 0.38);
+    line-height: 1.3;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.62), inset 0 0 0 1px rgba(255, 255, 255, 0.13);
+    animation: pomo-notch-in 460ms cubic-bezier(0.2, 0.9, 0.25, 1);
 }
-.pomo-update-text { line-height: 1.4; }
+.pomo-update::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ff2e4d;
+    box-shadow: 0 0 10px 2px rgba(255, 46, 77, 0.7);
+}
+.pomo-update-text { line-height: 1.35; }
 .pomo-update-btn {
     flex: none;
     border: 0;
     border-radius: 999px;
     background: #fff;
-    color: #b3122c;
+    color: #141416;
     font: inherit;
     font-weight: 700;
-    padding: 8px 16px;
+    font-size: 12px;
+    padding: 7px 13px;
     cursor: pointer;
 }
 .pomo-update-btn[disabled] { opacity: 0.7; cursor: default; }
-body.pomo-has-update { padding-block-start: 64px; }
+@keyframes pomo-notch-in {
+    from { opacity: 0; transform: translateY(-16px) scale(0.94); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pomo-update { animation: none; }
+}
+body.pomo-has-update .pomo-wrap { padding-block-start: calc(66px + env(safe-area-inset-top)); }
 .pomo-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .pomo-brand { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0; }
 .pomo-brand i {
@@ -462,21 +487,83 @@ body.pomo-has-update { padding-block-start: 64px; }
 .pomo-roomline { margin: 10px 0 0; text-align: center; font-size: 11px; color: var(--pomo-red-soft); }
 
 /* Focus mode */
+/* Focus mode: the countdown alone, huge and centered, like a bedside flip clock */
 .pomo-app--focus {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
-    gap: 8px;
-    padding: calc(40px + env(safe-area-inset-top)) 20px calc(36px + env(safe-area-inset-bottom));
+    justify-content: center;
+    background: #000;
+    padding: calc(20px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(72px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
     min-height: 100vh;
     min-height: 100dvh;
     box-sizing: border-box;
 }
-.pomo-app--focus .pomo-timer { margin: 0 auto; }
-.pomo-app--focus .pomo-flip { --flip-w: clamp(52px, 17.4vw, 104px); }
-.pomo-focus-controls { display: flex; flex-direction: column; align-items: center; gap: 14px; width: min(100%, 340px); margin-top: 30px; }
-.pomo-focus-btn { width: 100%; }
+.pomo-app--focus .pomo-glow { display: none; }
+body.pomo-in-focus { background: #000; }
+.pomo-app--focus .pomo-timer { margin: 0; gap: 0; }
+.pomo-app--focus .pomo-flip {
+    --flip-w: min(21vw, 30vh, 240px);
+    --flip-h: calc(var(--flip-w) * 1.34);
+    --flip-r: calc(var(--flip-w) * 0.035);
+    gap: calc(var(--flip-w) * 0.05);
+}
+@supports (height: 1dvh) {
+    .pomo-app--focus .pomo-flip { --flip-w: min(21vw, 30dvh, 240px); }
+}
+.pomo-app--focus .pomo-flip::before { display: none; }
+.pomo-app--focus .pomo-flip-colon { display: none; }
+.pomo-app--focus .pomo-card { background: #040405; box-shadow: none; perspective: calc(var(--flip-h) * 5); }
+.pomo-app--focus .pomo-card:nth-of-type(2) { margin-inline-end: calc(var(--flip-w) * 0.17); }
+.pomo-app--focus .pomo-face--top,
+.pomo-app--focus .pomo-leaf--top { background: #101012; box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.05); }
+.pomo-app--focus .pomo-face--bottom,
+.pomo-app--focus .pomo-leaf--bottom { background: #0a0a0c; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03); }
+.pomo-app--focus .pomo-glyph {
+    font-family: "Helvetica Neue", "SF Pro Display", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-weight: 700;
+    font-size: calc(var(--flip-h) * 0.74);
+    letter-spacing: -0.035em;
+    color: #f2f2f3;
+    text-shadow: none;
+}
+.pomo-app--focus .pomo-seam { height: 2px; margin-top: -1px; background: #000; box-shadow: none; }
+.pomo-app--focus .pomo-phase,
+.pomo-app--focus .pomo-rail,
+.pomo-app--focus .pomo-subject { display: none; }
+.pomo-focus-meta { display: none; }
+.pomo-app--focus .pomo-focus-meta {
+    display: block;
+    position: fixed;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    right: calc(20px + env(safe-area-inset-right));
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: rgba(255, 255, 255, 0.4);
+}
+.pomo-focus-controls {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: calc(18px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: opacity 300ms ease, transform 300ms ease;
+}
+.pomo-app--focus.is-idle .pomo-focus-controls { opacity: 0; transform: translateY(8px); pointer-events: none; }
+.pomo-app--focus .pomo-focus-btn {
+    width: auto;
+    min-width: 124px;
+    min-height: 44px;
+    padding: 0 24px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.09);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
 .pomo-exit {
     border: 0;
     background: transparent;
@@ -521,8 +608,8 @@ body.pomo-has-update { padding-block-start: 64px; }
 <body>
 
 <div class="pomo-update" id="updateBanner" hidden role="status" aria-live="polite">
-  <span class="pomo-update-text">فيه نسخة جديدة من التطبيق</span>
-  <button type="button" class="pomo-update-btn" id="updateBtn">حدّث دلوقتي</button>
+  <span class="pomo-update-text">فيه تحديث جديد</span>
+  <button type="button" class="pomo-update-btn" id="updateBtn">حدّث</button>
 </div>
 
 <div class="pomo-app" id="app" dir="rtl" lang="ar">
@@ -936,13 +1023,16 @@ body.pomo-has-update { padding-block-start: 64px; }
         rail.appendChild(bar);
         var subject = document.createElement('span');
         subject.className = 'pomo-subject';
+        var meta = document.createElement('span');
+        meta.className = 'pomo-focus-meta';
 
         container.appendChild(phase);
         container.appendChild(flip);
         container.appendChild(sr);
         container.appendChild(rail);
         container.appendChild(subject);
-        return { dot: dot, phaseLabel: phaseLabel, cards: cards, sr: sr, bar: bar, subject: subject };
+        container.appendChild(meta);
+        return { dot: dot, phaseLabel: phaseLabel, cards: cards, sr: sr, bar: bar, subject: subject, meta: meta };
     }
 
     var timerMain = buildTimer(el.timerMain);
@@ -965,6 +1055,7 @@ body.pomo-has-update { padding-block-start: 64px; }
         view.bar.className = state.mode === 'break' ? 'is-break' : 'is-focus';
         view.bar.style.width = (fraction * 100) + '%';
         view.subject.textContent = state.subject;
+        if (view.meta) view.meta.textContent = label;
     }
 
     function renderTimer() {
@@ -1045,6 +1136,8 @@ body.pomo-has-update { padding-block-start: 64px; }
                 : notifyState === 'unsupported'
                     ? 'الإشعارات مش متاحة هنا. الصوت لسه شغال.'
                     : 'لسه محتاج إذن من المتصفح.';
+
+        scheduleFocusIdle();
 
         var recent = sessions.slice().sort(function (a, b) { return b.t - a.t; }).slice(0, 8);
         el.logList.innerHTML = '';
@@ -1301,20 +1394,42 @@ body.pomo-has-update { padding-block-start: 64px; }
     }
 
     /* ---------- focus mode ---------- */
+    var focusIdleTimer = 0;
+
+    // While the countdown runs, the buttons step aside so only the clock stays
+    // on screen; any tap brings them back for a few seconds.
+    function scheduleFocusIdle() {
+        clearTimeout(focusIdleTimer);
+        if (el.focusView.hidden || !run.running) {
+            el.focusView.classList.remove('is-idle');
+            return;
+        }
+        el.focusView.classList.remove('is-idle');
+        focusIdleTimer = setTimeout(function () { el.focusView.classList.add('is-idle'); }, 4000);
+    }
+
     function enterFocus() {
         el.app.hidden = true;
         el.focusView.hidden = false;
+        el.focusView.classList.remove('is-idle');
+        document.body.classList.add('pomo-in-focus');
         try {
+            document.documentElement.style.background = '#000';
             if (document.documentElement.requestFullscreen) {
                 document.documentElement.requestFullscreen().catch(function () {});
             }
         } catch (e) { /* ignore */ }
         renderTimer();
+        scheduleFocusIdle();
     }
     function leaveFocus() {
         el.focusView.hidden = true;
         el.app.hidden = false;
+        el.focusView.classList.remove('is-idle');
+        document.body.classList.remove('pomo-in-focus');
+        clearTimeout(focusIdleTimer);
         try {
+            document.documentElement.style.background = '';
             if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
         } catch (e) { /* ignore */ }
         renderTimer();
@@ -1328,6 +1443,10 @@ body.pomo-has-update { padding-block-start: 64px; }
     el.skipBtn.addEventListener('click', function () { if (hostOnly()) skip(); });
     el.focusBtn.addEventListener('click', enterFocus);
     el.focusExit.addEventListener('click', leaveFocus);
+    el.focusView.addEventListener('pointerdown', function () { scheduleFocusIdle(); });
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !el.focusView.hidden) leaveFocus();
+    });
 
     el.logBtn.addEventListener('click', function () {
         addSession(settings.subject, settings.focus);
@@ -1478,7 +1597,7 @@ body.pomo-has-update { padding-block-start: 64px; }
         updateBtn.addEventListener('click', function () {
             reloadingForUpdate = true;
             updateBtn.disabled = true;
-            updateBtn.textContent = 'بنجهّز النسخة…';
+            updateBtn.textContent = 'بنجهّز…';
             if (waitingWorker) {
                 waitingWorker.postMessage({ type: 'SKIP_WAITING' });
                 setTimeout(function () { window.location.reload(); }, 2500);
